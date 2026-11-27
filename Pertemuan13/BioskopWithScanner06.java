@@ -54,6 +54,7 @@ public class BioskopWithScanner06 {
                     System.out.println("\n--- Daftar Penonton ---");
                     for (int i = 0; i < penonton.length; i++) {
                         for (int j = 0; j < penonton[i].length; j++) {
+                            //placeholder untuk data yang kosong atay null
                             String isiKursi = (penonton[i][j] == null) ? "***" : penonton[i][j];
                             System.out.print(isiKursi + "\t");
                         }
