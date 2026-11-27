@@ -31,6 +31,7 @@ public class BioskopWithScanner06 {
                             kolom = sc.nextInt();
                             sc.nextLine();
 
+                            // validasi baris / kolom yang tidak valid (pertanyaan 3)
                             if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
                                 System.out.println("Nomor baris atau kolom tidak tersedia! Silakan masukkan lagi.");
                             } else if (penonton[baris - 1][kolom - 1] != null) {
