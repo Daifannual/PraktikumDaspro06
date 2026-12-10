@@ -38,7 +38,15 @@ public class Kafe06 {
             pesanLagi = sc.nextLine();
         } while (pesanLagi.equalsIgnoreCase("y"));
 
-        System.out.println("Total keseluruhan pesanan Anda: Rp " + totalKeseluruhan);
+        System.out.print("MAsukkan kode promo (ketik - jika tidak ada): ");
+        String kodePromo = sc.nextLine();
+
+        int besarDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
+        int totalBayar = totalKeseluruhan - besarDiskon;
+
+        System.out.println("\nTotal harga pesanan : Rp " + totalKeseluruhan);
+        System.out.println("Besar diskon        : Rp " + besarDiskon);
+        System.out.println("Total harus dibayar : Rp " + totalBayar);
     }
 
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
@@ -67,5 +75,21 @@ public class Kafe06 {
 
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskonPromo = total * 50 / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskonPromo = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        int diskonMember = isMember ? (total * 10 / 100) : 0;
+
+        return diskonPromo + diskonMember;
     }
 }
